@@ -1,0 +1,14 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: all-in-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - all-in-mongodb:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: all-in
+
+volumes:
+  all-in-mongodb:
